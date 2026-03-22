@@ -1,0 +1,63 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 1,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "title": "Average Latency (ms)",
+      "type": "timeseries",
+      "datasource": "Prometheus",
+      "targets": [{ "expr": "deployment_avg_latency_ms" }]
+    },
+    {
+      "title": "Success Rate (%)",
+      "type": "gauge",
+      "datasource": "Prometheus",
+      "targets": [{ "expr": "deployment_success_rate_percent" }]
+    },
+    {
+      "title": "CPU Usage (%)",
+      "type": "timeseries",
+      "datasource": "Prometheus",
+      "targets": [{ "expr": "deployment_cpu_usage_percent" }]
+    },
+    {
+      "title": "AI Predicted Latency (ms)",
+      "type": "stat",
+      "datasource": "Prometheus",
+      "targets": [{ "expr": "deployment_predicted_latency_ms" }]
+    }
+  ],
+  "schemaVersion": 36,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Deployment Impact Forecast Dashboard",
+  "uid": "dif_dashboard",
+  "version": 1,
+  "weekStart": ""
+}

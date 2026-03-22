@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Deployment Impact Forecast Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Deployment Impact Forecast Platform</h1>
+        <div class="input-section">
+            <input type="text" id="urlInput" placeholder="Enter server URL (e.g., https://api.myserver.com)">
+            <button id="analyzeBtn" onclick="analyzeDeployment()">Analyze Deployment Impact</button>
+        </div>
+        
+        <div id="loading" style="display: none;">Analyzing server performance and load testing...</div>
+
+        <div id="results" class="results-grid" style="display: none;">
+            <div class="card">
+                <h3>System Snapshot</h3>
+                <p id="serverInfo"></p>
+                <p>Status: <span id="status">Healthy</span></p>
+            </div>
+            <div class="card">
+                <h3>Latency (Avg)</h3>
+                <p class="value" id="latencyValue">--</p> ms
+            </div>
+            <div class="card">
+                <h3>Success Rate</h3>
+                <p class="value" id="successRate">--</p> %
+            </div>
+            <div class="card">
+                <h3>Usage</h3>
+                <p>CPU: <span id="cpuValue">--</span> %</p>
+                <p>Memory: <span id="memoryValue">--</span> %</p>
+            </div>
+            <div class="card risk-card" id="riskCard">
+                <h3>Deployment Risk</h3>
+                <p id="riskValue">--</p>
+            </div>
+            <div class="card">
+                <h3>Forecast CPU after Deploy</h3>
+                <p class="value" id="forecastCpuValue">--</p> %
+            </div>
+            <div class="card">
+                <h3>Forecast Memory after Deploy</h3>
+                <p class="value" id="forecastMemValue">--</p> %
+            </div>
+            <div class="card">
+                <h3>Scaling Recommendation</h3>
+                <p id="scalingRecValue">--</p>
+            </div>
+            <div class="card">
+                <h3>Forecast Latency after Deploy</h3>
+                <p class="value" id="predictedValue">--</p> ms
+            </div>
+        </div>
+
+        <div class="monitoring-section">
+            <h2>Live Performance & AI Forecast (Grafana Dashboards)</h2>
+            <div class="grafana-container">
+                <!-- Group 1: Predicted vs Actual Latency -->
+                <iframe src="http://localhost:3001/d-solo/dif-dashboard/deployment-impact-forecast?orgId=1&panelId=3&refresh=5s&from=now-30m&to=now" width="100%" height="200" frameborder="0"></iframe>
+                <iframe src="http://localhost:3001/d-solo/dif-dashboard/deployment-impact-forecast?orgId=1&panelId=6&refresh=5s&from=now-30m&to=now" width="100%" height="200" frameborder="0"></iframe>
+                
+                <!-- Group 2: System Usage -->
+                <iframe src="http://localhost:3001/d-solo/dif-dashboard/deployment-impact-forecast?orgId=1&panelId=1&refresh=5s&from=now-30m&to=now" width="100%" height="200" frameborder="0"></iframe>
+                <iframe src="http://localhost:3001/d-solo/dif-dashboard/deployment-impact-forecast?orgId=1&panelId=2&refresh=5s&from=now-30m&to=now" width="100%" height="200" frameborder="0"></iframe>
+
+                <!-- Group 3: Throughput & Errors -->
+                <iframe src="http://localhost:3001/d-solo/dif-dashboard/deployment-impact-forecast?orgId=1&panelId=4&refresh=5s&from=now-30m&to=now" width="100%" height="200" frameborder="0"></iframe>
+                <iframe src="http://localhost:3001/d-solo/dif-dashboard/deployment-impact-forecast?orgId=1&panelId=5&refresh=5s&from=now-30m&to=now" width="100%" height="200" frameborder="0"></iframe>
+            </div>
+            
+            <div class="monitoring-grid">
+                <div class="card monitor-card">
+                    <h4>Historical Latency (Static)</h4>
+                    <canvas id="latencyChart"></canvas>
+                </div>
+                <div class="card monitor-card">
+                    <h4>Historical Success Rate (Static)</h4>
+                    <canvas id="successChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
